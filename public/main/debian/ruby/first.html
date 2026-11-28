@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="RU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Знакомство</title>
+    <link rel="stylesheet" href="/assets/styles/style.css">
+    <link rel="stylesheet" href="/assets/highlight/styles_custom/androidstudio.css">
+</head>
+<body>
+<script src="/assets/highlight/highlight.min.js"></script>
+<p><a href="/debian/ruby">Вернуться назад</a></p>
+
+<h1>Первое знакомство</h1>
+
+<p style="margin-bottom: 6px"></p>
+<pre style="margin-top: 6px"><code class="language-bash"># Установить rails в домашнюю папку
+# (т.е., в ~/.local/share/gem/ruby/4.0.0/):
+gem install rails --user-install
+
+# Создаём новый проект и пропускаем автоматическую установку зависимостей:
+rails new project1 --skip-bundle
+
+# Переходим в папку с проектом:
+cd project1
+
+# Создаём файл .bundle/config с настройкой BUNDLE_PATH,
+# Он нужен, чтобы зависимости ставились внутрь проекта, а не глобально:
+bundle config set --local path vendor/bundle
+
+# И запускаем установку зависимостей:
+bundle install
+</code></pre>
+
+
+
+<ul>
+   <li>
+      <p style="margin: 0"><code style="background-color: #191919; padding: 0 8px">gem install --user-install</code> – устанавливает <strong>Ruby</strong>-библиотеки и инструменты;</p>
+      <ul>
+         <li><code style="background-color: #191919; padding: 0 8px">--user-install</code> – устанавливает библиотеки в пользовательский каталог <strong><i>/home/mark/.local/share/gem/ruby/4.0.0</i></strong>, не используя общую директорию <strong>Ruby</strong> (<strong><i>/opt/ruby-4.0.10/lib/ruby/gems/4.0.0</i></strong>). Если этот параметр не указать, то <strong>gem</strong> попытается установить библиотеки в общую папку, но у моего пользователя нет прав записывать туда файлы, поэтому мы получим ошибки и библиотеки всё равно поставятся в пользовательский каталог. Лучше указать эту опцию, чтобы не наблюдать на экране все эти ошибки.</li>
+	  </ul>
+   </li>
+   <li>
+	   <p style="margin: 0"><code style="background-color: #191919; padding: 0 8px">rails new project1</code> – создаёт новое <strong>Rails</strong>-приложение <strong><i>project1</i></strong>;</p>
+      <p style="margin: 0">После создания новой папки проекта с именем <strong><i>project1</i></strong> и его внутренней сруктуры, автоматически запускается <code style="background-color: #191919; padding: 0 8px">bundle install</code>.</p>
+	  <p style="margin: 0">Чтобы избежать автоматической установки зависимостей после создания нового проекта, нужно указать аргумент <code style="background-color: #191919; padding: 0 8px">--skip-bundle</code>.</p>
+   </li>
+   <li><code style="background-color: #191919; padding: 0 8px">bundle install</code> – устанавливает библиотеки, необходимые этому приложению;</li>
+   <li><code style="background-color: #191919; padding: 0 8px">bin/rails server</code> – запускает приложение.</li>
+   <li><code style="background-color: #191919; padding: 0 8px">bundle config set --local path vendor/bundle</code> – 
+      <ul>
+         <li><code style="background-color: #191919; padding: 0 8px">config</code> – говорим <strong>Bundler</strong>, что хотим изменить его настройки. У <strong>Bundler</strong> есть собственная система конфигурации.</li>
+		 <li><code style="background-color: #191919; padding: 0 8px">set</code> – означает «установить значение настройки». То есть мы собираемся задать определённую настройку <strong>Bundler</strong>.</li>
+		 <li><code style="background-color: #191919; padding: 0 8px">--local</code> – означает, что настройка должна действовать только для текущего проекта. <strong>Bundler</strong> сохранит её в файле: <strong><i>project1/.bundle/config</i></strong>. Если бы мы использовали <code style="background-color: #191919; padding: 0 8px">--global</code>, настройка распространялась бы на все проекты пользователя. Если ничего не указывать явно, ни <code style="background-color: #191919; padding: 0 8px">--local</code>, ни <code style="background-color: #191919; padding: 0 8px">--global</code>, то по умолчанию применится <code style="background-color: #191919; padding: 0 8px">--local</code>. Не проверял, но ГПТ говорит, что так.</li>
+		 <li>
+            <p style="margin: 0"><code style="background-color: #191919; padding: 0 8px">path vendor/bundle</code> – А вот здесь мы задаём саму настройку.</p>
+		    <ul>
+               <li><strong><i>path</i></strong> – имя настройки;</li>
+			   <li><strong><i>vendor/bundle</i></strong> – её значение.</li>
+            </ul>
+			<p style="margin: 0">По сути, мы говорим <strong>Bundler</strong>: устанавливай зависимости этого проекта в каталог <strong><i>vendor/bundle</i></strong>.</p>
+			<p style="margin: 0">В результате зависимости попадут в <strong><i>project1/vendor/bundle/ruby/</i></strong>.</p>
+			<p style="margin: 0">Именно этот путь и попал в файл <strong><i>.bundle/config</i></strong>. Можно проверить: <code style="background-color: #191919; padding: 0 8px">cat .bundle/config</code>.</p>
+			<p style="margin: 0">А вот так можно посмотреть настройки <strong>Bundler</strong>'а и откуда они получены: <code style="background-color: #191919; padding: 0 8px">bundle config list</code>.</p>
+		</li>
+      </ul>
+   </li>
+</ul>
+
+
+<p style="margin-bottom: 6px">Удалить нашу локальную настройку можно вот так:</p>
+<pre style="margin-top: 6px"><code class="language-bash">bundle config unset --local path
+</code></pre>
+
+<p style="margin-bottom: 6px">Чтобы каждый раз при установке гемов не указывать опцию <code style="background-color: #191919; padding: 0 8px">--user-install</code>, можно указать её в файле <strong><i>~/.gemrc</i></strong>:</p>
+<pre style="margin-top: 6px"><code class="language-bash">install: --user-install
+</code></pre>
+
+<p>Для рабочего бекэнда нам понадобится http-сервер <strong>puma</strong>. Запись о нём уже была в файле <strong><i>Gemfile</i></strong>, когда он автоматически сгенерировался. Поэтому <strong>puma</strong> уже установился в <strong><i>vendor/bundle</i></strong>. Но мы ещё не установили фреймворк.</p>
+
+<h2>Ставим бэкенд фреймворк</h2>
+
+<p style="margin-bottom: 6px">Допустим, мы хотим установить <strong>Sinatra</strong>:</p>
+<pre style="margin-top: 6px"><code class="language-bash">bundle add sinatra
+</code></pre>
+
+<p>Теперь <strong>Sinatra</strong> установлен и добавлен в <strong><i>Gemfile</i></strong>.</p>
+
+<p style="margin-bottom: 6px">Создадим файл <strong><i>app.rb</i></strong>:</p>
+<pre style="margin-top: 6px"><code class="language-bash">require 'sinatra'
+set :port, 3001
+
+get '/' do
+  'Hello, world!'
+end
+
+get '/about' do
+  'About page'
+end
+
+get '/users/:name' do
+  "Hello, #{params[:name]}!"
+end
+</code></pre>
+
+<p style="margin-bottom: 6px">И теперь запустим <strong>Ruby</strong> с зависимостями, определёнными для проекта:</p>
+<pre style="margin-top: 6px"><code class="language-bash">bundle exec ruby app.rb
+
+# Если в файле app.rb явно не указан порт, ...
+# ... то при запуске можно его передать:
+PORT=3000 bundle exec ruby app.rb
+</code></pre>
+
+<p>Всё сервер запущен. Теперь можно зайти на него через браузер. По умолчанию <strong>Sinatra</strong> слушает порт <strong>4567</strong>.</p>
+
+
+
+<br>
+<hr>
+<br><br><br>
+
+<p style="margin-bottom: 6px">puma, falcon, thin, webrick. Установим puma:</p>
+<pre style="margin-top: 6px"><code class="language-bash"># Установить sinatra:
+gem install puma --user-install
+
+# удалить sinatra:
+gem uninstall sinatra
+# gem найдёт доступные пакеты и предложит выбрать, какую мы хотим удалить
+
+# В Gemfile не нужно записывать puma,
+# потому что он записался туда автоматически при создании проекта.
+
+# И теперь запускаем сервер:
+ruby app.rb
+</code></pre>
+
+<p style="margin-bottom: 6px"></p>
+<pre style="margin-top: 6px"><code class="language-bash"># Проверить, куда установлен гем:
+gem which sinatra
+
+# Список установленных гемов:
+gem list
+
+# Проверить, установлен ли конкретный гем:
+gem list sinatra
+</code></pre>
+
+<p style="margin-bottom: 6px">Пока не очень понял, но мы проверяем здесь пути, которые используют bundle и ruby:</p>
+<pre style="margin-top: 6px"><code class="language-bash">bundle exec ruby -e 'puts Gem.path'
+  # /home/mark/projects/ruby/project6/vendor/bundle/ruby/4.0.10
+
+ruby -e 'puts Gem.path'
+  # /home/mark/.local/share/gem/ruby/4.0.0
+  # /opt/ruby-4.0.10/lib/ruby/gems/4.0.0
+</code></pre>
+
+<!-- Шаблон -->
+<!--
+<p style="margin-bottom: 6px"></p>
+<pre style="margin-top: 6px"><code class="language-bash">
+
+</code></pre>
+-->
+<script src="/assets/highlight/languages/bash.min.js"></script>
+<script src="/assets/highlight/languages/xml.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

@@ -94,6 +94,26 @@ ruby -ropenssl -e 'puts OpenSSL::OPENSSL_VERSION'
  # OpenSSL 4.1.0 23 Oct 2026
 </code></pre>
 
+<p style="margin-bottom: 6px">Если же мы ставили <strong>Ruby</strong> не в <strong><i>/usr/local</i></strong>, а в <strong><i>/opt/ruby-4.0.10</i></strong>, то тогда нам нужно добавить в переменную <strong><i>PATH</i></strong> папку <strong><i>/opt/ruby-4.0.10/bin</i></strong>:</p>
+<pre style="margin-top: 6px"><code class="language-bash">export PATH="/opt/ruby-4.0.10/bin:$PATH"
+</code></pre>
+
+<p style="margin-bottom: 6px">Чтобы не выполнять <code style="background-color: #191919; padding: 0 8px">export</code> после каждого входа в систему, добавим его в <strong><i>~/.bashrc</i></strong>:</p>
+<pre style="margin-top: 6px"><code class="language-bash">echo 'export PATH="/opt/ruby-4.0.10/bin:$PATH"' &gt;&gt; ~/.bashrc
+source ~/.bashrc
+
+# Проверяем:
+command -v ruby
+  # /opt/ruby-4.0.10/bin/ruby
+</code></pre>
+
+<p style="margin-bottom: 6px">По умолчанию гемы ставятся туда, куда мы ставили <strong>Ruby</strong>, т.е. в <strong><i>/opt/ruby-4.0.10/lib/ruby/gems/4.0.0</i></strong>. У обычного пользователя нет прав писать в этот каталог. Поэтому, когда я выполнил <code style="background-color: #191919; padding: 0 8px">gem install rails</code>, гемы поставились в <strong><i>~/.local/share/gem/ruby/4.0.0/bin</i></strong>. Чтобы они работали, эту папку тоже надо добавить в <strong><i>PATH</i></strong>:</p>
+<pre style="margin-top: 6px"><code class="language-bash">echo 'export PATH="$HOME/.local/share/gem/ruby/4.0.0/bin:$PATH"' &gt;&gt; ~/.bashrc
+source ~/.bashrc
+</code></pre>
+
+
+
 
 <h2>Удаление</h2>
 
@@ -120,7 +140,17 @@ sudo rm -rf /usr/local/include/ruby-4.0.0
 sudo rm -rf /usr/local/share/doc/ruby
 sudo rm -rf /usr/local/share/ri/4.0.0
 sudo rm /usr/local/share/man/man1/{ruby.1.gz,erb.1.gz}
+
+# И если мы ставили ruby в /opt/ruby-4.0.10, то ...
+# ... неплохо бы удалить строку "export ..." из ~/.bashrc
 </code></pre>
+
+<p style="margin-bottom: 6px">Если папка в гемами в <strong><i>/opt/ruby-4.0.10/lib/ruby/gems/4.0.0</i></strong> недоступна (из-за прав), то установка пойдёт в <strong><i>~/.local/share/gem/ruby/4.0.0</i></strong>. Поэтому, возможно надо буедт ещё и эту папку удалить:</p>
+<pre style="margin-top: 6px"><code class="language-bash">rm -rf ~/.local/share/gem/ruby/4.0.0
+rm ~/.gemrc   # этот файлик не создаётся автоматически... вроде бы
+</code></pre>
+
+
 
 <!-- Шаблон -->
 <!--
