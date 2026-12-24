@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="RU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenCode</title>
+    <link rel="stylesheet" href="/assets/styles/style.css">
+    <link rel="stylesheet" href="/assets/highlight/styles_custom/androidstudio.css">
+</head>
+<body>
+<script src="/assets/highlight/highlight.min.js"></script>
+<a href="/arch/ai/">Вернуться назад</a>
+
+<h1 style="margin-bottom: 4px">OpenCode</h1>
+
+<p style="margin-top: 4px">Оф. сайт: <a href="https://opencode.ai/">opencode.ai</a></p>
+
+
+<p style="margin-bottom: 6px">Ставим из репозитория <strong>Arch</strong>:</p>
+<pre style="margin-top: 6px"><code class="language-bash">sudo pacman -S opencode
+</code></pre>
+
+<p style="margin-bottom: 6px">Создаём папку с проектом, заходим в неё, а затем:</p>
+<pre style="margin-top: 6px"><code class="language-bash">Запускаем opencode:
+opencode
+
+# И выполняем комманду:
+/connect
+</code></pre>
+
+<p style="margin-bottom: 4px">Далее выбираем провайдера:</p>
+<ul style="margin-top: 4px">
+   <li><strong>OpenAI</strong> – можно авторизоваться через <strong>ChatGPT</strong>, если у нас подходящий план <strong><i>Plus</i></strong> или <strong><i>Pro</i></strong>. Отдельный API-ключ в этом случае не нужен;</li>
+   <li><strong>OpenCode Zen</strong> – каталог моделей, проверенных командой <strong>OpenCode</strong>. Для использования потребуется аккаунт; доступность бесплатных моделей и условия зависят от текущего тарифа;</li>
+   <li><strong>Google</strong> – можно подключить <strong>Gemini</strong> через API или поддерживаемую авторизацию;</li>
+   <li><strong>Anthropic</strong> – Подключение <strong>Claude</strong> через API;</li>
+   <li><strong>Claude Agent</strong> – Авторизация через <strong>Claude</strong>;</li>
+   <li><strong>Ollama</strong> – запуск моделей локально, на своём компьютере.</li>
+</ul>
+
+<p style="margin-bottom: 4px">Выбираю <strong><i>OpenCode -&gt;</i></strong>:</p>
+<ul style="margin-top: 4px; margin-bottom: 4px">
+   <li>OpenCode account</li>
+   <li>API key (service account)</li>
+</ul>
+<p style="margin-top: 4px">Выбираю <strong><i>OpenCode account</i></strong> и мне предлагают авторизоваться через браузер.</p>
+
+<p style="margin-bottom: 4px">После авторизации вижу список моделей:</p>
+<ul style="margin-top: 4px; margin-bottom: 4px">
+   <li>Big Pickle</li>
+   <li>DeepSeek v4.1 Flash 1214 Free</li>
+   <li>Muse Ember 1.1 Free</li>
+   <li>SubQ Savant 1.4 Free</li>
+   <li>Flint 1.1 Free</li>
+   <li>Tidepool Alpha Free</li>
+   <li>Hy 4 flash Free</li>
+   <li>Iceman Free</li>
+   <li>Nemotron 3.5 Super VL Free</li>
+   <li>MiMo-V2.6-Flash Free</li>
+   <li>Nemotron 3.5 Lightning Free</li>
+</ul>
+
+<p style="margin-top: 4px; margin-bottom: 0">Выбираю DeepSeek v4.1 Flash 1214 Free -&gt; Default.</p>
+<p style="margin: 0">Теперь, когда модель выбрана, можно попробовать о чём-то её спросить:</p>
+<p style="margin-top: 0"><i>Привет! Расскажи, какая ты модель и какие задачи по программированию можешь выполнять. Ответь на русском языке.</i></p>
+
+<p style="margin-bottom: 6px">А теперь можно попросить сделать первый проект:</p>
+<pre style="margin-top: 6px; background-color: #212121; padding: 8px"><i>Создай минимальное веб-приложение на Ruby с использованием Sinatra.
+
+Требования:
+1. Главная страница должна отображать текст "Hello, World!".
+2. Приложение должно запускаться локально на порту 4567.
+3. Используй Bundler для управления зависимостями.
+4. Создай необходимые файлы проекта (Gemfile, app.rb и другие, если потребуются).
+5. Не используй Docker и дополнительные библиотеки без необходимости.
+
+Сначала объясни, какие файлы собираешься создать. Затем реализуй приложение.
+
+После создания объясни, как его запустить и проверить в браузере.
+
+Общайся со мной на русском языке.</i></pre>
+
+<p style="margin-bottom: 6px">Теперь выполним:</p>
+<pre style="margin-top: 6px; margin-bottom: 4px"><code class="language-bash">bundle exec ruby app.rb
+</code></pre>
+<p style="margin-top: 4px">И зайдём в браузере на адрес <strong><i>https://localhost:4567</i></strong>.</p>
+
+
+<h2>Цветовая схема</h2>
+
+
+<p style="margin-bottom: 6px">У меня в <strong>foot</strong> настроена своя цветовая схема, но <strong>OpenCode</strong> по умолчанию использует яркие цвета, от которых выпадают глаза. Чтобы использовать свою цветовую схему из <strong>foot</strong>'а, выполним команду:</p>
+<pre style="margin-top: 6px; margin-bottom: 4px"><code class="language-bash">/themes
+</code></pre>
+<p style="margin-top: 4px">... и выберем из списка тему <strong><i>system</i></strong>.</p>
+
+
+
+<!-- Шаблон -->
+<!--
+<p style="margin-bottom: 6px"></p>
+<pre style="margin-top: 6px"><code class="language-bash">
+    lala
+</code></pre>
+-->
+
+<script src="/assets/highlight/languages/bash.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

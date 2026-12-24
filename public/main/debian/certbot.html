@@ -224,6 +224,27 @@ sudo chmod 640 /etc/letsencrypt/archive/mclang.ru/privkey1.pem
   -d gts.tupniki.ru -d www.gts.tupniki.ru
 </code></pre>
 
+<h2>certonly</h2>
+
+<p style="margin-bottom: 6px">Если нам не нужно, чтобы после выпуска сертификата, <strong>Certbot</strong> менял конфиги у <strong>Nginx</strong>, то можно указать <strong>certonly</strong>:</p>
+<pre style="margin-top: 6px"><code class="language-bash">sudo certbot certonly --nginx \
+   --cert-name mclang.ru \
+   -d tupniki.ru -d www.tupniki.ru \
+   -d lala.tupniki.ru -d www.lala.tupniki.ru
+</code></pre>
+
+<h2 style="margin-bottom: 2px">Установка уже выпущенного сертификата</h2>
+<p style="margin-top: 2px">Установка уже выпущенного сертификата в конфигурацию веб-сервера.</p>
+
+<p></p>
+<p style="margin-bottom: 6px">Во время выпуска сертификата я указал все свои <span style="text-decoration: underline">10 доменных имён</span>. На третьем имени произошёл затык из-за того, что я не создал для него <strong>nginx</strong>-конфиг. Поэтому <strong>Certbot</strong> после выпуска сертификата установил его для первого и второго домена, а для доменов <span style="text-decoration: underline">с третьего по десятый</span> – не установил. До нужного мне домена <strong>Certbox</strong> не дошёл. Впринципе, ничего страшного – сертификат выпущен, просто мне теперь нужно его вручную прописать в <strong>nginx</strong>-конфиг. Но если это делать лень, можно заново запустить установку уже выпущенного нами сертификата, указав <strong>Certbot</strong>'у его имя:</p>
+<pre style="margin-top: 6px; margin-bottom: 4px"><code class="language-bash">sudo certbot install --cert-name mclang.ru-0002
+</code></pre>
+
+<p style="margin-top: 4px; margin-bottom: 0">НО если проблема с третьим доменным именем по-прежнему не устранена, то <code style="background-color: #191919; padding: 0 8px">certbot install</code> опять споткнётся на этом же этапе. Так что предварительно надо устранить эту проблему и только потом устанавливать выпущенный сертификат. Либо прописать его вручную в нужном нам <strong>nginx</strong>-конфиге.</p>
+<p style="margin-top: 0">У <strong>Certbot</strong> нет аргумента, который позволил бы нам отдельно прописать доменное имя, для которого мы хотим установить уже выпущенный сертификат. <strong>Certbot</strong> каждый раз пытается установить сертификат для каждого из доменов, указанных в нём и если на каком-то этапе что-то идёт не так, <strong>Certbot</strong> прекращает установку и не идёт дальше по списку.</p>
+
+
 <h2>webroot ?</h2>
 <p style="margin-bottom: 6px">ГПТ предложил ещё какой-то пример установки сертификата, "если я использую webroot". Фиг знает, что это значит.</p>
 <pre style="margin-top: 6px"><code class="language-bash">

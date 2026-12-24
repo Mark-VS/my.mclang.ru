@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="RU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Continuwuity</title>
+    <link rel="stylesheet" href="/assets/styles/style.css">
+    <link rel="stylesheet" href="/assets/highlight/styles_custom/androidstudio.css">
+</head>
+<body>
+<script src="/assets/highlight/highlight.min.js"></script>
+<a href="/arch/matrix">Вернуться назад</a>
+
+<h1 style="margin-bottom: 4px">Continuwuity</h1>
+<p style="margin-top: 4px; margin-bottom: 0">Оф. сайт: <a href="https://continuwuity.org/">continuwuity.org</a></p>
+<p style="margin: 0">Инструкция по установке на <strong>Debian</strong>: <a href="https://continuwuity.org/deploying/debian">continuwuity.org/deploying/debian</a></p>
+<p style="margin: 0">Страничка на Forgejo: <a href="https://forgejo.ellis.link/continuwuation/continuwuity/">forgejo.ellis.link/continuwuation/continuwuity/</a></p>
+<p style="margin: 0">Релизы: <a href="https://forgejo.ellis.link/continuwuation/continuwuity/releases">forgejo.ellis.link/continuwuation/continuwuity/releases</a></p>
+<p style="margin-top: 0">Страничка на GitHub: <a href="https://github.com/continuwuity/continuwuity">github.com/continuwuity/continuwuity</a> (Это зеркало. Основная разработка ведётся на Forgejo).</p>
+
+<p style="margin-bottom: 6px">Добавляем в <strong>Debian</strong> репозиторий:</p>
+<pre style="margin-top: 6px"><code class="language-bash">export COMPONENT="stable"
+# Import the Continuwuation signing key
+sudo curl https://forgejo.ellis.link/api/packages/continuwuation/debian/repository.key -o /etc/apt/keyrings/forgejo-continuwuation.asc
+# Add a new apt source list pointing to the repository
+echo "deb [signed-by=/etc/apt/keyrings/forgejo-continuwuation.asc] https://forgejo.ellis.link/api/packages/continuwuation/debian $(lsb_release -sc) $COMPONENT" | sudo tee /etc/apt/sources.list.d/continuwuation.list
+# Update remote package lists
+sudo apt update
+</code></pre>
+
+<p>В другой раз ГПТ по-другому говорит:</p>
+<p style="margin-bottom: 6px">Сначала установим необходимые утилиты и подготовим каталог для ключей:</p>
+<pre style="margin-top: 6px; margin-bottom: 4px"><code class="language-bash">sudo apt update
+sudo apt install curl lsb-release ca-certificates
+sudo install -d -m 0755 /etc/apt/keyrings
+</code></pre>
+
+<ul style="margin-top: 4px">
+   <li><strong>lsb-release</strong> – Пакет предоставляет утилиту <strong>lsb_release</strong>. Она умеет определять информацию о дистрибутиве, в частности его кодовое имя.</li>
+   <li><strong>ca-certificates</strong> – Пакет содержит набор корневых сертификатов центров сертификации (CA). Когда ты выполняешь <code style="background-color: #191919; padding: 0 8px">curl https://...</code>, программа проверяет TLS-сертификат сайта. Для этого ей нужны доверенные корневые сертификаты.</li>
+   <li><code style="background-color: #191919; padding: 0 8px">sudo install -d -m 0755 /etc/apt/keyrings</code> – Здесь мы создаём каталог <strong><i>/etc/apt/keyrings</i></strong> с правами <strong><i>0755</i></strong>. Эта команда не только копирует файлы, но и создаёт папки, если указать ей параметр <strong><i>-d</i></strong>. Если каталог уже существует, то она его не удалит его содержимое и не создаст новый каталог поверх старого. Здесь <strong>Apt</strong> будет хранить ключи репозиториев сторонних разработчиков. Это важный момент безопасности: ключ будет привязан к конкретному репозиторию, а не получит доверие ко всем репозиториям системы. Именно такой подход рекомендует <strong>Debian</strong>.</li>
+</ul>
+
+<p style="margin-bottom: 6px">Теперь загрузим ключ, которым подписываются пакеты:</p>
+<pre style="margin-top: 6px; margin-bottom: 4px"><code class="language-bash">sudo curl https://forgejo.ellis.link/api/packages/continuwuation/debian/repository.key \
+  -o /etc/apt/keyrings/forgejo-continuwuation.asc
+</code></pre>
+<p style="margin-top: 4px">Здесь мы скачиваем ключ с сервера <strong>Forgejo</strong>, где разработчики <strong>Continuwuity</strong> размещают свои <strong>Debian</strong>-пакеты.</p>
+
+<p style="margin-bottom: 6px">И добавим репозиторий:</p>
+<pre style="margin-top: 6px; margin-bottom: 4px"><code class="language-bash">export COMPONENT="stable"
+echo "deb [signed-by=/etc/apt/keyrings/forgejo-continuwuation.asc] https://forgejo.ellis.link/api/packages/continuwuation/debian $(lsb_release -sc) stable" | sudo tee /etc/apt/sources.list.d/continuwuation.list
+</code></pre>
+<p style="margin-top: 4px; margin-bottom: 0">Здесь мы этой командой добавляем строку такого вида: <code style="background-color: #191919; padding: 0 8px">deb [signed-by=/etc/apt/keyrings/forgejo-continuwuation.asc] https://forgejo.ellis.link/api/packages/continuwuation/debian trixie stable</code> в файл <strong><i>/etc/apt/sources.list.d/continuwuation.list</i></strong>. В этой строке мы указываем скачанный ключ <strong><i>forgejo-continuwuation.asc</i></strong> и адрес репозитория, который подключаем.</p>
+<p style="margin-top: 0; margin-bottom: 4px">И тут мы как раз и используем <strong>lsb_release</strong>, который ставили чуть раньше.</p>
+<ul style="margin-top: 4px">
+	<li><code style="background-color: #191919; padding: 0 8px">$(lsb_release -sc)</code> – выполняет команду и подставляет её результат. На <strong>Debian 13</strong> это будет <strong><i>trixie</i></strong>.</li>
+	<li><code style="background-color: #191919; padding: 0 8px">$COMPONENT</code> – подставляет значение переменной окружения, которую мы ранее установили командой <code style="background-color: #191919; padding: 0 8px">export COMPONENT="stable"</code>.</li>
+	<li><code style="background-color: #191919; padding: 0 8px">tee</code> – получает текст и записывает его в указанный файл. Почему используется <code style="background-color: #191919; padding: 0 8px">sudo tee</code>, а не просто <code style="background-color: #191919; padding: 0 8px">&gt;</code> ? Потому что перенаправление <code style="background-color: #191919; padding: 0 8px">&gt;</code> выполняется оболочкой пользователя, а не самой командой <code style="background-color: #191919; padding: 0 8px">sudo</code>. У обычного пользователя нет прав записи в <strong><i>/etc/apt/</i></strong>. <code style="background-color: #191919; padding: 0 8px">sudo tee</code> решает эту проблему: запись выполняется с правами <strong><i>root</i></strong>.</li>
+</ul>
+
+
+<p style="margin-bottom: 6px">Обновим список пакетов. Нужно для того, чтобы <strong>APT</strong> обратился к добавленному репозиторию, проверил его подписи и получил информацию о доступных пакетах:</p>
+<pre style="margin-top: 6px"><code class="language-bash">sudo apt update
+</code></pre>
+
+<p style="margin-bottom: 6px">После этого пока не устанавливай пакет. Сначала проверим, что APT видит нужную версию:</p>
+<pre style="margin-top: 6px; margin-bottom: 4px"><code class="language-bash">apt policy continuwuity
+</code></pre>
+<p style="margin-top: 4px">Если репозиторий подключился правильно, мы увидим доступную версию <strong>Continuwuity</strong> и перейдём к установке.</p>
+
+<p style="margin-bottom: 6px">Теперь можно установить <strong>Continuwuity</strong>:</p>
+<pre style="margin-top: 6px"><code class="language-bash">sudo apt install continuwuity
+</code></pre>
+
+<h2>Конфигурационный файл</h2>
+
+<p style="margin-bottom: 0">Теперь настроим конфигурационный файл <strong><i>/etc/conduwuit/conduwuit.toml</i></strong>.</p>
+<p style="margin: 0">Сразу определимся с доменным именем. Впоследствие поменять его будет непросто. Допустим, у меня это <i>matrix.mclang.ru</i>.</p>
+<p style="margin-top: 0"><strong>systemd</strong>-служба называется <strong><i>conduwuit.service</i></strong> (/usr/lib/systemd/system/conduwuit.service)</p>
+
+<p style="margin-bottom: 0">По умолчанию сервер работает за обратным прокси на <strong><i>127.0.0.1:6167</i></strong>.</p>
+<p style="margin-top: 0">Перед запуском обязательно нужно изменить хотя бы <strong><i>server_name</i></strong>.</p>
+
+<p style="margin-bottom: 6px">Нас интересуют три параметра в секции <code style="background-color: #191919; padding: 0 8px">[global]</code>:</p>
+<pre style="margin-top: 6px; margin-bottom: 4px"><code class="language-ini">#server_name =
+#address = ["127.0.0.1", "::1"]
+#port = 8008
+</code></pre>
+<ul style="margin-top: 4px">
+   <li><code style="background-color: #212121; padding: 0 8px">#max_request_size = 20971520</code> – максимальный размер передаваемого файла: <strong><i>~20MB</i></strong>, – значение по дефолту</li>
+</ul>
+
+<p style="margin-bottom: 6px">Сделаем так:</p>
+<pre style="margin-top: 6px"><code class="language-ini">[global]
+
+server_name = "matrix.mclang.ru"
+address = ["127.0.0.1"]
+port = 6167
+</code></pre>
+
+
+<p style="margin-bottom: 6px">Запускаем службу:</p>
+<pre style="margin-top: 6px"><code class="language-bash">sudo systemctl start conduwuit
+
+# Проверяем:
+systemctl status conduwuit --no-pager
+</code></pre>
+
+<p style="margin-bottom: 6px">Проверим локальное подключение:</p>
+<pre style="margin-top: 6px"><code class="language-bash">curl http://127.0.0.1:6167/_matrix/client/versions
+</code></pre>
+
+<p>Если всё в порядке, то ...</p>
+
+
+<h2>Настройка Nginx</h2>
+
+<p style="margin-bottom: 6px"></p>
+<pre style="margin-top: 6px"><code class="language-nginx">server {
+    listen 80;
+    listen [::]:80;
+    server_name matrix.mclang.ru;
+
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name matrix.mclang.ru;
+
+    http2 on;
+
+    ssl_certificate /etc/letsencrypt/live/mclang.ru-0002/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/mclang.ru-0002/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    # добавили вот это:
+    client_max_body_size 20M;
+
+    location / {
+        proxy_pass http://127.0.0.1:6167$request_uri;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+
+</code></pre>
+
+<p style="margin-bottom: 6px">Проверяем:</p>
+<pre style="margin-top: 6px"><code class="language-bash">sudo nginx -t
+
+# Если всё в порядке, перечитываем конфигурацию:
+sudo systemctl reload nginx
+</code></pre>
+
+<p style="margin-bottom: 6px">Теперь проверяем <strong>HTTPS</strong>-подключение:</p>
+<pre style="margin-top: 6px"><code class="language-bash">curl https://matrix.mclang.ru/_matrix/client/versions
+</code></pre>
+
+
+<h2>Настройка федерации</h2>
+
+<p style="margin-bottom: 4px">Есть два варианта:</p>
+<ol style="margin-top: 4px">
+   <li>Открыть дополнительный порт <strong><i>8448</i></strong> и направлять его через <strong>Nginx</strong>.</li>
+   <li>Использовать только <strong><i>443</i></strong> и настроить <strong><i>Matrix .well-known delegation</i></strong>.</li>
+</ol>
+
+<p style="margin-bottom: 4px">Выбираем <strong><i>Вариант 2</i></strong>.</p>
+<ul style="margin-top: 4px">
+   <li>
+      <p style="margin: 0"><strong><i>.well-known</i></strong> – это механизм, с помощью которого один домен может сообщить другим программам, где находится нужный ему сервис.</p>
+      <p style="margin: 0">В <strong>Matrix</strong> он используется для обнаружения <strong>homeserver</strong>.</p>
+	  <p style="margin: 0">Кто-то хочет написать мне на @mark:matrix.mclang.ru. Его сервер видит мой ID mark и мой домен matrix.mclang.ru. Но ему ещё нужно узнать, куда именно подключаться для федерации. Для этого он обращается по специальному адресу: <code style="background-color: #212121; padding: 0 8px">https://matrix.mclang.ru/.well-known/matrix/server</code>.</p>
+	  <p style="margin: 0">А мой сервер должен вернуть <strong>JSON</strong> примерно такого содержания: <code style="background-color: #212121; padding: 0 8px">{ "m.server": "matrix.mclang.ru:443" }</code>. Это означает: «Для федеративного взаимодействия с доменом <strong><i>matrix.mclang.ru</i></strong> подключайтесь к <strong><i>matrix.mclang.ru</i></strong> через порт <strong><i>443</i></strong>».</p>
+	  <p style="margin: 0">И именно <strong>Nginx</strong> будет отдавать этот <strong>JSON</strong>.</p>
+   </li>
+</ul>
+
+<p style="margin-bottom: 4px">Существуют два важных <strong><i>.well-known</i></strong>-адреса:</p>
+<ul style="margin-top: 4px">
+   <li>
+      <p style="margin: 0">Для клиентских приложений: <strong><i>https://matrix.mclang.ru/.well-known/matrix/client</i></strong>;</p>
+	  <p style="margin-top: 0; margin-bottom: 6px">Он возвращает:</p>
+	  <pre style="margin-top: 6px; margin-bottom: 6px"><code style="language-json">{
+  "m.server": "matrix.mclang.ru:443"
+}</code></pre>
+   </li>
+   <li>
+      <p style="margin-top: 6px; margin-bottom: 0">Для федерации: <strong><i>https://matrix.mclang.ru/.well-known/matrix/server</i></strong>.</p>
+	  <p style="margin-top: 0; margin-bottom: 6px">Он возвращает:</p>
+      <pre style="margin-top: 6px"><code class="language-json">{
+  "m.homeserver": {
+    "base_url": "https://matrix.mclang.ru"
+  }
+}</code></pre>
+   </li>
+</ul>
+
+<p style="margin-bottom: 0">Почему всё это удобно?</p>
+<p style="margin: 0">В <strong>Matrix</strong> есть интересная особенность: домен пользователя и физический адрес сервера не обязательно должны совпадать.</p>
+<p style="margin: 0">Например, пользователь может иметь Matrix ID: <strong><i>@mark:mclang.ru</i></strong>, а сам homeserver физически находиться по адресу: <strong><i>matrix.mclang.ru</i></strong>. В этом случае <strong><i>.well-known</i></strong> позволяет домену <strong><i>mclang.ru</i></strong> сообщить клиентам и другим серверам, куда обращаться.</p>
+<p style="margin: 0">В нашем же случае всё проще: и Matrix ID, и адрес homeserver используют <strong><i>matrix.mclang.ru</i></strong>. Поэтому дополнительная делегация на другой домен нам не нужна.</p>
+<p>То есть, <strong><i>.well-known</i></strong> — это не отдельная программа и не служба. Это просто специальный URL, по которому веб-сервер возвращает небольшой <strong>JSON</strong>-файл.</p>
+
+
+<p style="margin-bottom: 6px">Добавим в конфиг <strong><i>/etc/conduwuit/conduwuit.toml</i></strong> ещё эти настройки:</p>
+<pre style="margin-top: 6px"><code class="language-ini">[global.well_known]
+
+client = "https://matrix.mclang.ru"
+server = "matrix.mclang.ru:443"
+</code></pre>
+
+<p style="margin-bottom: 6px">Перезагружаем <strong>Conduwuit</strong>:</p>
+<pre style="margin-top: 6px"><code class="language-bash">sudo systemctl restart conduwuit
+</code></pre>
+
+<p style="margin-bottom: 6px">И проверяем оба адреса:</p>
+<pre style="margin-top: 6px"><code class="language-bash">curl https://matrix.mclang.ru/.well-known/matrix/client
+# {
+#    "m.homeserver": {
+#       "base_url":"https://matrix.mclang.ru/"
+#    }
+# }
+
+curl https://matrix.mclang.ru/.well-known/matrix/server
+# {
+#    "m.server":"matrix.mclang.ru:443"
+# }
+</code></pre>
+
+<p style="margin-bottom: 6px">Проверяем федеративный <strong>API</strong>:</p>
+<pre style="margin-top: 6px"><code class="language-bash">curl https://matrix.mclang.ru/_matrix/federation/v1/version
+# {
+#    "server": {
+#       "name":"continuwuity","version":"26.11.1 (689e7a80f)"
+#    }
+# }
+</code></pre>
+
+<p>И ещё можно проверить федерацию извне. Для этого заходим сюда: <strong><i>https://federationtester.matrix.org</i></strong> и вводим свой домен <strong><i>matrix.mclang.ru</i></strong>. И нажимаем <strong><i>Go</i></strong>.</p>
+
+<h2>Создание первого пользователя</h2>
+
+<p style="margin-bottom: 0">В браузере проходим по адресу <strong><i>https://matrix.mclang.ru</i></strong>. Здесь будет кнопка <strong><i>Create the first account</i></strong>. Далее – <strong><i>Sign Up</i></strong>.</p>
+<p style="margin: 0">Первый созданный пользователь автоматически получает права администратора homeserver.</p>
+<p style="margin: 0">При регистрации первого пользователя попросят ввести <strong>регистрационный токен</strong>.</p>
+
+<h3>Регистрационный токен</h3>
+
+<p style="margin-bottom: 6px">При первом запуске <strong>Conduwuit</strong> был создан регистрационный токен. Найти его можно в логах:</p>
+<pre style="margin-top: 6px"><code class="language-bash">sudo journalctl -u conduwuit.service | grep -i -A 3 -B 3 "registration"
+</code></pre>
+
+<h2>Recovery key</h2>
+
+<p>При первой авторизации мне скажут, что нужна верификация. Её можно пройти либо с помощью другого устройства, которое уже проверено, либо с помощью <strong>Recovery key</strong>. Т.к. это моё первое устройство, то нужно создать <strong>Recovery key</strong>.</p>
+
+
+
+<h2>Мультиаккаунт в ElementX</h2>
+
+<p style="margin-bottom: 0">Чтобы в <strong>ElementX</strong> была возможность добавлять несколько аккаунтов, нужно включить эту опцию в настройках разработчика. По умолчанию они скрыты.</p>
+<p style="margint-top: 0">Заходим в Настройки, проматываем вниз до номера версии и тапаем по номеру версии 7 раз.</p>
+
+<!-- Шаблон -->
+<!--
+<p style="margin-bottom: 6px"></p>
+<pre style="margin-top: 6px"><code class="language-bash">
+    lala
+</code></pre>
+-->
+
+<script src="/assets/highlight/languages/bash.min.js"></script>
+<script src="/assets/highlight/languages/ini.min.js"></script>
+<script src="/assets/highlight/languages/nginx.min.js"></script>
+<script src="/assets/highlight/languages/json.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

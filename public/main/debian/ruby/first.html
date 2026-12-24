@@ -13,6 +13,9 @@
 
 <h1>Первое знакомство</h1>
 
+
+<p>Первое, на что стоит обратить внимание: <strong>gem</strong> и <strong>bundle</strong>. Я поначалу не понял, в чём разница между ними: и то, и то устанавливает гемы. <strong>gem</strong> управляет зависимостями <strong>ruby</strong> на глобальном уровне. А <strong>bundle</strong> управляет зависимостями на уровне проекта.</p>
+
 <p style="margin-bottom: 6px"></p>
 <pre style="margin-top: 6px"><code class="language-bash"># Установить rails в домашнюю папку
 # (т.е., в ~/.local/share/gem/ruby/4.0.0/):
@@ -79,16 +82,35 @@ bundle install
 
 <p>Для рабочего бекэнда нам понадобится http-сервер <strong>puma</strong>. Запись о нём уже была в файле <strong><i>Gemfile</i></strong>, когда он автоматически сгенерировался. Поэтому <strong>puma</strong> уже установился в <strong><i>vendor/bundle</i></strong>. Но мы ещё не установили фреймворк.</p>
 
-<h2>Ставим бэкенд фреймворк</h2>
+
+<h2>Ставим бэкенд фреймворк Sinatra</h2>
 
 <p style="margin-bottom: 6px">Допустим, мы хотим установить <strong>Sinatra</strong>:</p>
-<pre style="margin-top: 6px"><code class="language-bash">bundle add sinatra
+<pre style="margin-top: 6px; margin-bottom: 4px"><code class="language-bash">mkdir project2
+cd project2
+
+# Создаём Gemfile:
+bundle init
+
+# Создаём файл .bundle/config с настройкой path:
+bundle config set --local path vendor/bundle
+
+# Устанавливаем Sinatra
+bundle add sinatra
+
+# Для работы нам также понадобятся веб-сервер puma и rackup:
+bundle add puma rackup
 </code></pre>
 
-<p>Теперь <strong>Sinatra</strong> установлен и добавлен в <strong><i>Gemfile</i></strong>.</p>
+<ul style="margin-top: 4px">
+   <li>
+      <p style="margin: 0"><strong>rack</strong> – это библиотека <strong>Ruby</strong>, которая задаёт стандарт взаимодействия между веб-приложением и веб-сервером.</p>
+      <p style="margin: 0"><strong>Rack</strong> определяет общий интерфейс, через который веб-сервер может взаимодействовать с <strong>Ruby</strong>-приложениями.</p>
+   </li>
+</ul>
 
 <p style="margin-bottom: 6px">Создадим файл <strong><i>app.rb</i></strong>:</p>
-<pre style="margin-top: 6px"><code class="language-bash">require 'sinatra'
+<pre style="margin-top: 6px"><code class="language-ruby">require 'sinatra'
 set :port, 3001
 
 get '/' do
@@ -114,6 +136,57 @@ PORT=3000 bundle exec ruby app.rb
 
 <p>Всё сервер запущен. Теперь можно зайти на него через браузер. По умолчанию <strong>Sinatra</strong> слушает порт <strong>4567</strong>.</p>
 
+
+<h2>Ставим фреймворк Rails</h2>
+
+
+<p style="margin-bottom: 6px"></p>
+<pre style="margin-top: 6px"><code class="language-bash"># Создаём контроллер:
+bin/rails generate controller Home index
+</code></pre>
+
+<p style="margin-bottom: 6px"><strong>Rails</strong> создаст несколько файлов. Нас пока интересуют три:</p>
+<pre style="margin-top: 6px"><code class="language-bash">app/
+├── controllers/
+│   └── home_controller.rb
+└── views/
+    └── home/
+        └── index.html.erb
+
+config/
+└── routes.rb
+</code></pre>
+
+<p style="margin-bottom: 6px">Открываем <strong><i>config/routes.rb</i></strong>. У меня там:</p>
+<pre style="margin-top: 6px"><code class="language-bash">Rails.application.routes.draw do
+  get "home/index"
+  get "up" =&gt; "rails/health#show", as: :rails_health_check
+end
+</code></pre>
+<p style="margin-bottom: 6px">Подправим чуть-чуть вторую строку:</p>
+<pre style="margin-top: 6px"><code class="language-bash">Rails.application.routes.draw do
+  root "home#index"
+  get "up" =&gt; "rails/health#show", as: :rails_health_check
+end
+</code></pre>
+
+<ul>
+   <li><code style="background-color: #191919; padding: 0">get "home/index"</code> – маршрут, который создал генератор контроллера. Открывает /home/index.</li>
+   <li>root – главная страница сайта (/);</li>
+   <li>home – имя контроллера;</li>
+   <li>index – метод контроллера.</li>
+</ul>
+
+
+<p style="margin-bottom: 6px">Открываем файл <strong><i>app/views/home/index.html.erb</i></strong> и вставляем туда:</p>
+<pre style="margin-top: 6px; margin-bottom: 4px"><code class="language-xml">&lt;h1&gt;Hello, world!&lt;/h1&gt;
+&lt;p&gt;My first Rails application.&lt;/p&gt;
+</code></pre>
+<p style="margin-top: 4px">Это представление (View), HTML-страница, которую <strong>Rails</strong> будет возвращать пользователю.</p>
+
+<p style="margin-bottom: 6px">И запускаем сервер:</p>
+<pre style="margin-top: 6px"><code class="language-bash">bin/rails server
+</code></pre>
 
 
 <br>
@@ -164,6 +237,7 @@ ruby -e 'puts Gem.path'
 -->
 <script src="/assets/highlight/languages/bash.min.js"></script>
 <script src="/assets/highlight/languages/xml.min.js"></script>
+<script src="/assets/highlight/languages/ruby.min.js"></script>
 <script>hljs.highlightAll();</script>
 </body>
 </html>

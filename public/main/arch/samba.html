@@ -110,6 +110,49 @@ chmod a+r /home/mark/tmp/'2026-02-28'/*.jpg
 </ul>
 
 
+<h2 style="margin-bottom: 6px">Почему Windows 11 не открывает гостевую папку Samba?</h2>
+
+<p style="margin-top: 6px; margin-bottom: 0">С версии <strong><i>24H2</i></strong> <strong>Windows 11 Pro</strong> и старшие редакции по умолчанию требуют подпись <strong>SMB</strong> и запрещают небезопасный гостевой вход. Нужно создать пользователя <strong>Samba</strong> с паролем и подключиться под ним.</p>
+<p style="margin: 0">Пароль <strong>Samba</strong> и пароль входа в <strong>Linux</strong> – это не одно и то же.</p>
+
+<p style="margin-bottom: 6px">Проверить базу пользователей <strong>Samba</strong>:</p>
+<pre style="margin-top: 6px; margin-bottom: 4px"><code>sudo pdbedit -L
+</code></pre>
+<p style="margin-top: 4px">У меня ничего не вывелось, потому что пользователей нет.</p>
+
+<p style="margin-bottom: 6px">Добавим пользователя:</p>
+<pre style="margin-top: 6px"><code># Добавляем нового пользователя:
+sudo smbpasswd -a mark
+
+# Ещё раз проверим:
+sudo pdbedit -L
+  # mark:1000:
+
+# И после этого перезагружаем smb:
+sudo systemctl restart smb
+</code></pre>
+
+<p style="margin-bottom: 6px">Теперь в <strong>PowerShell</strong> на <strong>Windows 11</strong> вводим:</p>
+<pre style="margin-top: 6px; margin-bottom: 4px"><code>net use Z: \\192.168.1.3\shared /user:mark *
+</code></pre>
+<ul style="margin-top: 4px; margin-bottom: 0">
+   <li><strong><i>Z:</i></strong> – использовать букву <strong><i>Z:</i></strong> в качестве буквы сетевого диска;</li>
+   <li>
+      <p style="margin: 0"><strong><i>*</i></strong> – означает, что <strong>Windows</strong> должна запросить пароль интерактивно, а не брать его из самой команды.</p>
+      <p style="margin: 0">Можно было бы указать пароль вот так: <code style="background-color: #202020; padding: 0 8px">net use Z: \\192.168.1.3\shared /user:mark my_password</code>, но это небезопасно: пароль останется в истории команд.</p>
+   </li>
+</ul>
+
+<p style="margin-top: 0">Или просто вводим IP-адрес в проводник: <strong><i>\\192.168.1.3</i></strong>. Нас попросят ввести имя пользователя и пароль. Мы вводим имя <strong>Samba</strong>-пользователя и его пароль. И всё.</p>
+
+<!-- Шаблон -->
+<!--
+<p style="margin-bottom: 6px"></p>
+<pre style="margin-top: 6px"><code>
+  lala
+</code></pre>
+-->
+
 <script src="/assets/highlight/languages/bash.min.js"></script>
 <script src="/assets/highlight/languages/ini.min.js"></script>
 <script>hljs.highlightAll();</script>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="RU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>empty</title>
+    <link rel="stylesheet" href="/assets/styles/style.css">
+    <link rel="stylesheet" href="/assets/highlight/styles_custom/androidstudio.css">
+</head>
+<body>
+<script src="/assets/highlight/highlight.min.js"></script>
+<a href="/arch/mumble/">Вернуться назад</a>
+
+<h1>Установка</h1>
+
+
+<p style="margin-top: 4px; margin-bottom: 0">Сервер для <strong>Mumble</strong> называется <strong>Murmur</strong>.</p>
+<p style="margin-top: 0">По умолчанию <strong>Mumble</strong> использует порт <strong><i>64738</i></strong> сразу для двух протоколов: <strong>TCP</strong> (подключение и управление) и <strong>UDP</strong> (передача голоса).</p>
+
+<p style="margin-bottom: 6px">В <strong>Debian</strong> пакет, который устанавливает сервер <strong>Murmur</strong>, называется <strong>mumble-server</strong>:</p>
+<pre style="margin-top: 6px"><code class="language-bash">sudo apt update
+sudo apt install mumble-server
+</code></pre>
+
+
+<p style="margin-bottom: 0">Исполняемый файл сервера находится здесь: <strong><i>/usr/bin/mumble-server</i></strong>.</p>
+<p style="margin-top: 0; margin-bottom: 0"><strong><i>/usr/bin/mumble-server-user-wrapper</i></strong> – а это вспомогательная программа, поставляемая вместе с сервером <strong>Mumble</strong> в <strong>Debian</strong>.</p>
+<p style="margin-top: 0"><strong><i>/etc/mumble/mumble-server.ini</i></strong> – конфигурационный файл</p>
+
+<p style="margin-bottom: 6px">Запустить первоначальную настройку:</p>
+<pre style="margin-top: 6px"><code class="language-bash">sudo dpkg-reconfigure mumble-server
+</code></pre>
+
+<p style="margin-bottom: 6px">Вот дефолтные настройки из моего <strong><i>/etc/mumble/mumble-server.ini</i></strong>:</p>
+<pre style="margin-top: 6px"><code class="language-ini">database=
+icesecretwrite=
+welcometext="<br />Welcome to this server running <b>Mumble</b>.<br />Enjoy your stay!<br />"
+port=64738
+serverpassword=
+bandwidth=558000
+users=100
+messageburst=5
+messagelimit=1
+allowping=true
+
+[Ice]
+Ice.Warn.UnknownProperties=1
+Ice.MessageSizeMax=65536
+</code></pre>
+
+<p style="margin-bottom: 0"><code style="background-color: #191919; padding: 0 8px">serverpassword=</code> – это не то же самое, что пароль <strong>SuperUser</strong>.</p>
+<p style="margin: 0"><strong>SuperUser</strong> – специальная административная учётная запись.</p>
+<p style="margin: 0">Она существует независимо от <code style="background-color: #191919; padding: 0 8px">serverpassword</code>.</p>
+<p style="margin-top: 0; margin-bottom: 6px">После установки сервера Debian пароль <strong>SuperUser</strong> обычно задаётся отдельной командой:</p>
+<pre style="margin-top: 6px"><code class="language-bash">sudo murmurd -ini /etc/mumble/mumble-server.ini -supw 'ТВОЙ_ПАРОЛЬ'
+
+# В Debian:
+sudo mumble-server -ini /etc/mumble/mumble-server.ini -supw 'ТВОЙ_ПАРОЛЬ'
+</code></pre>
+
+<p style="margin-bottom: 6px">Теперь ставим клиент <strong>Mumble</strong>:</p>
+<pre style="margin-top: 6px"><code class="language-bash">sudo apt install mumble
+
+# Или:
+sudo pacman -S mumble
+</code></pre>
+
+<p>При первом запуске Debian автоматически сгенерировал пароль: '8C84QKxWWCUY'</p>
+
+<p style="margin-bottom: 6px">Я его заметил, когда просматривал журнал:</p>
+<pre style="margin-top: 6px"><code class="language-bash">sudo journalctl -u mumble-server -n 30 --no-pager
+  # Dec 09 20:30:20 server-mark mumble-server[52916]: <W>2026-12-09 20:30:20.297 Generating new tables...
+  # Dec 09 20:30:20 server-mark mumble-server[52916]: <W>2026-12-09 20:30:20.310 Murmur 1.5.735 running on Linux: Debian GNU/Linux 13 (trixie) [x64]: Booting servers
+  # Dec 09 20:30:20 server-mark mumble-server[52916]: <W>2026-12-09 20:30:20.342 1 =&gt; Password for 'SuperUser' set to '8C84QKxWWCUY'
+  # ...
+</code></pre>
+<p>Но позже, когда я выполнил команду <code style="background-color: #191919; padding: 0 8px">sudo apt install mumble-server</code>, я задал другой пароль. И <strong><i>8C84QKxWWCUY</i></strong> стал неактуален. Теперь у <strong><i>SuperUser</i></strong>'а мой привчный пароль.</p>
+
+<p style="margin-bottom: 6px">Хочу поменять пароль? Выполняю:</p>
+<pre style="margin-top: 6px"><code class="language-bash">sudo mumble-server -ini /etc/mumble/mumble-server.ini -readsupw
+</code></pre>
+
+
+<ul>
+   <li>Запустить мастер настройки звука: Configure -&gt; Audio Wizard...</li>
+   <li>Окно добавления нового сервера: Server -&gt; Connect...</li>
+   <li>Зарегистрировать пользователя: Нажимаем правой кнопкой мыши на свой никнейм и в контекстном меню выбираем "Register".</li>
+   <li>После регистрации пользователя в контекстном меню Root'а стал доступен пункт <strong>Add</strong>. Теперь мы можем создать канал.</li>
+   <li>Создать канал: Контекстное меню Root'а -&gt; Add. Если мы авторизованы как обычный пользователь, то мы не сможем убрать галочку с пункта <strong><i>Temporary</i></strong> при создании канала, потому что у обычных пользователей по умолчанию нет прав создавать постоянные каналы. А вот если мы зайдём под <strong><i>SuperUser</i></strong>, то сможем создать постоянный канал.</li>
+</ul>
+
+<!-- Шаблон -->
+<!--
+<p style="margin-bottom: 6px"></p>
+<pre style="margin-top: 6px"><code class="language-bash">
+    lala
+</code></pre>
+-->
+
+<script src="/assets/highlight/languages/bash.min.js"></script>
+<script src="/assets/highlight/languages/ini.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

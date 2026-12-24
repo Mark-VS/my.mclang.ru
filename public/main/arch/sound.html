@@ -13,10 +13,17 @@
 
 <h1>Звук</h1>
 
+<p style="margin-bottom: 0">Моё оборудование:</p>
+<ul style="margin-top: 0">
+   <li>Звуковая карта: Behringer U-Phoria <strong>UMC22</strong></li>
+   <li>Микрофон: Behringer <strong>XM8500</strong></li>
+   <li>Преамп: sE Electronics <strong>DM1 Dynamite</strong></li>
+</ul>
+
 
 <ul>
    <li>audacity</li>
-   <li>qtractor</li>
+   <li>qtractor – Qtractor поддерживает множество форматов плагинов: LADSPA, LV2, VST2, VST3 и CLAP.</li>
 </ul>
 
 
@@ -73,6 +80,86 @@ sudo pacman -S lv2
 #
 </code></pre>
 
+
+<p style="margin-bottom: 6px">ГПТ советует сразу установить:</p>
+<pre style="margin-top: 6px; margin-bottom: 4px"><code class="language-bash">sudo pacman -S lsp-plugins-lv2 calf zam-plugins-lv2 mda.lv2
+</code></pre>
+
+<ul style="margin-top: 4px; margin-bottom: 2px">
+   <li>lsp-plugins – это метапакет;</li>
+   <li>lsp-plugins-lv2 – непосредственно набор плагинов в формате LV2;</li>
+   <li>lsp-plugins-ladspa – плагины LADSPA;</li>
+   <li>lsp-plugins-clap – плагины CLAP;</li>
+   <li>lsp-plugins-vst – плагины VST2;</li>
+   <li>lsp-plugins-vst3 – плагины VST3;</li>
+   <li>lsp-plugins-gst – плагины GStreamer.</li>
+</ul>
+<p style="margin-top: 2px; margin-bottom: 0">Для <strong>EasyEffects</strong> достаточно <strong>lsp-plugins-lv2</strong>.</p>
+<p style="margin-top: 0">Если установить <strong>lsp-plugins</strong>, то <strong>Pacman</strong> установит метапакет вместе со всеми перечисленными форматами. Для моей задачи это избыточно.</p>
+<p><strong>EasyEffect</strong> поддерживает только <strong>LV2</strong> из перечисленных выше. Потому что <strong>EaesyEffects</strong> обрабатывает звук на уровне <strong><i>PipeWire</i></strong> и эффекты применяются к микрофону до того, как звук попадёт в программу для записи. Для этого нужен специальный формат. Т.е. <strong>LV2</strong>.</p>
+<p>А вот <strong>Audacity</strong> поддерживает все (кроме <strong>CLAP</strong>). <strong>Qtractor</strong> поддерживает все (в т.ч. и <strong>CLAP</strong>).</p>
+
+<ul>
+   <li><strong>EasyEffects</strong> обрабатывает звук на уровне <strong>PipeWire</strong>. Эффекты применяются к микрофону до того, как звук попадёт в <strong>Audacity</strong>.</li>
+   <li><strong>Calra</strong> – Универсальный хост плагинов. Поддерживает различные форматы, включая <strong>LADSPA</strong>, <strong>LV2</strong>, <strong>VST2</strong> и <strong>VST3</strong>. Может работать с <strong>JACK</strong> и <strong>PipeWire</strong> через <strong><i>JACK</i></strong>-совместимый интерфейс;</li>
+   <li><strong>Helvium</strong> – графический патчбэй для <strong>PipeWire</strong>. Сам эффекты не обрабатывает, но позволяет соединять источники, обработчики и программы.</li>
+</ul>
+
+<p style="margin-bottom: 6px">Плагины:</p>
+<ul style="margin-top: 6px">
+   <li>
+      <p style="margin: 0"><strong>LSP</strong></p>
+	  <ul>
+         <li>Equalizer, Compressor, Delay, Loudness</li>
+	  </ul>
+   </li>
+   <li>
+      <p style="margin: 0"><strong>Calf</strong> (calf) – большая коллекция эффектов;</p>
+      <ul>
+         <li>Limiter, Exciter, Bass Enhancer и другие</li>
+	  </ul>
+   </li>
+      
+   <li>
+      <p style="margin: 0"><strong>ZAM Plugins</strong> (zam-plugins-lv2) – инструменты для динамической обработки;</p>
+      <ul>
+         <li>Maximizer</li>
+	  </ul>
+   </li>
+   <li>
+      <p style="margin: 0"><strong>MDA LV2</strong> (mda.lv2) — коллекция классических эффектов.</p>
+      <ul>
+         <li>Bass Loudness</li>
+      </ul>
+   </li>
+</ul>
+
+<p style=""><strong>lv2ls</strong> — это небольшая консольная утилита для работы с <strong>LV2</strong>-плагинами.</p>
+<pre style="margin-top: 6px"><code class="language-bash"># Список установленных плагинов:
+lv2ls --names
+
+# Проверить, установлен ли calf:
+lv2ls | grep -i calf
+
+# Подробная инфа о Calf-компрессоре:
+lv2info http://calf.sourceforge.net/plugins/Compressor
+</code></pre>
+
+
+<p style="margin-bottom: 6px">Схема работы примерно такая:</p>
+<pre style="margin-top: 6px; background-color: #232323; padding: 10px 12px">
+Behringer XM8500 (микрофон)
+        ↓
+        ↓
+DM1 Dynamite + UMC22 (аппаратное усиление)
+        ↓
+        ↓
+PipeWire + EasyEffects (программная обработка в реальном времени)
+        ↓
+        ↓
+Audacity (запись обработанного звука)
+</pre>
+
 <p>После установки нужно перезапустить EasyEffects.</p>
 
 <p>Преобразовать стерео в моно:</p>
@@ -106,9 +193,13 @@ sudo pacman -S lv2
 <h3>KXStudio</h3>
 <p>Сначала нужно добавить репозиторий KXStudio.</p>
 
-<pre><code class="language-bash">
-
+<!-- Шаблон -->
+<!--
+<p style="margin-bottom: 6px"></p>
+<pre style="margin-top: 6px"><code class="language-bash">
+  lala
 </code></pre>
+-->
 
 <script src="/assets/highlight/languages/bash.min.js"></script>
 <script>hljs.highlightAll();</script>
