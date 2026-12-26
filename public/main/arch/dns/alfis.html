@@ -198,8 +198,43 @@ Keywords=dns;p2p;
    <li><strong><i>Data host</i></strong>: мой IPv6 Yggdrasil</li>
 </ul>
 
-<p style="margin-top: 10px">Поля <strong><i>Priority</i></strong>, <strong><i>Weight</i></strong> и <strong><i>Port</i></strong> не нужны для обычной AAAA-записи.</p>
+<p style="margin-top: 10px; margin-bottom: 0">Поля <strong><i>Priority</i></strong>, <strong><i>Weight</i></strong> и <strong><i>Port</i></strong> не нужны для обычной AAAA-записи.</p>
+<p style="margin: 0">Если в поле <strong><i>Name</i></strong> указать звёздочку (<strong><i>*</i></strong>), то это будет означать, что ВСЕ поддомены ссылаются на этот IP-адрес.</p>
+<p style="margin-top: 0">Если я хочу создать несколько поддоменов, которые ссылаются на разные IP, но чтобы все остальные произвольные поддомены вели на главный IP-адрес, то создаю несколько записей для нужных мне поддоменов, а также одну запись со звёздочкой. У записей с конкретными поддоменами всегда будет более высокий приоритет над звёздочкой.</p>
 
+<p style="margin-bottom: 4px">Майнинг доменного имени у меня занял меньше двух часов:</p>
+<ul style="margin-top: 4px">
+   <li>14:23 – Mining started</li>
+   <li>16:18 – <span style="color: green">Mining is successful!</span></li>
+</ul>
+
+<p style="margin-bottom: 0"><strong style="color: red">Важно!!!</strong></p>
+<p style="margin-top: 0">Если мы будем менять DNS-записи у существующего домена, то придётся заново запускать майнинг. Поэтому лучше создавать сразу все необходимые записи, прежде, чем приступать к майнингу.</p>
+
+<p style="margin-bottom: 4px">Во время майнинга в статусной строке отображается что-то вроде: <code style="background-color: #212121; padding: 0 8px">Mining speed 397H/s, max found difficulty 22/24</code>.</p>
+<ol style="margin-top: 4px">
+   <li>
+      <p style="margin-top: 0; margin-bottom: 4px"><strong>397 H/s — 397 попыток в секунду</strong>.</li>
+      <ul style="margin-top: 4px">
+         <li>H – hash (хэш)</li>
+         <li>s – second (секунда)</li>
+         <li>397 H/s – 397 попыток в секунду.</li>
+      </ul>
+      <p style="margin: 0">Чем выше этот показатель, тем быстрее компьютер перебирает варианты и тем больше шансов найти подходящий результат за единицу времени.</p>
+   </li>
+   <li>
+      <p style="margin: 0"><strong>Max found difficulty: 22/24</strong></p>
+	  <p style="margin: 0">Это более интересный показатель.</p>
+	  <p style="margin: 0">Он отражает сложность лучшего результата, который мой компьютер успел найти:</p>
+	  <ul style="margin: 0">
+         <li>22 – максимальная найденная сложность;</li>
+		 <li>24 – требуемая сложность для регистрации домена.</li>
+	  </ul>
+	  <p style="margin: 0">То есть пока мой лучший результат не достиг необходимого порога.</p>
+	  <p style="margin: 0">Представим, что компьютер перебирает огромное количество вариантов, пытаясь найти хеш с нужной сложностью.</p>
+	  <p style="margin: 0"><strong>22/24</strong> показывает, насколько близко лучший найденный результат подошёл к требованию.</p>
+   </li>
+</ol>
 <!-- Шаблон -->
 <!--
 <p style="margin-bottom: 6px"></p>
