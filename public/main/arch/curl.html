@@ -51,6 +51,17 @@ curl -4 -I -v https://youtube.com
    <li>-I – запросить только HTTP-заголовки, без загрузки содержимого страницы</li>
 </ul>
 
+<p style="margin-bottom: 6px">Проверим, работает ли <strong>yggdrasil</strong>-сервер на локальном компьютере:</p>
+<pre style="margin-top: 6px; margin-bottom: 4px"><code class="language-bash">curl -g http://[203:de23:1fce:9a55:8cf8:58eb:2c78:2e61] 
+</code></pre>
+<ul style="margin-top: 4px">
+   <li>
+      <p style="margin: 0"><strong>-g</strong> = <strong>--globoff</strong> – отключает URL globbing (подстановки диапазонов и списков).</p>
+      <p style="margin: 0">Этот параметро нужен здесь, потому что <strong>curl</strong> воспринимает квадратные скобки в URL как специальные символы, например для диапазонов: <code style="background-color: #212121; padding: 0 8px">curl http://example.com/file[1-5].txt</code>, а в IPv6-адресах они используются для обрамления адреса.</p>
+   </li>
+</ul>
+
+
 <p style="margin-bottom: 6px">Отправляем запрос на сервер по https, игнорируя сертификат:</p>
 <pre style="margin-top: 6px"><code class="language-bash">curl -k https://akkoma1.mclang.ru/
 </code></pre>
