@@ -120,6 +120,18 @@ input * {
 }
 </code></pre>
 
+
+<p style="margin-bottom: 6px">Дополнительно:</p>
+<pre style="margin-top: 6px"><code class="language-bash"># Отступы:
+gaps inner 8 # Отступы между окнами:
+gaps outer 8 # Отступы от краёв экрана:
+
+# Если у нас открыто только одно окно,
+# для этого случая было бы удобно отключить внешние отступы:
+smart_gaps on
+</code></pre>
+
+
 <p style="margin-bottom: 6px">Чтобы понять, какая клавиша нажата и видит ли её система, полезно воспользоваться утилитой <strong>xkbcli interactive-wayland</strong> (пкает <strong><i>libxkbcommon</i></strong> или <strong><i>libxkbcommon-tools</i></strong>):</p>
 <pre style="margin-top: 6px; margin-bottom: 6px"><code>xkbcli interactive-wayland
 </code></pre>
@@ -677,11 +689,13 @@ bindsym --to-code $mod+t ~/scripts/ocr.sh
 </code></pre>
 
 
+<!-- Шаблон -->
+<!--
 <p style="margin-bottom: 6px"></p>
 <pre style="margin-top: 6px"><code class="language-bash">
 
 </code></pre>
-
+-->
 
 
 
